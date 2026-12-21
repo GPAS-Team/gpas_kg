@@ -1,0 +1,165 @@
+{
+  "entity_types": {
+    "生态与宿主环境": {
+      "Pathogen": "病原体",
+      "Microbiome": "微生物组",
+      "Host": "宿主",
+      "Environmental_Niche": "环境生态位",
+      "Microenvironment": "微环境",
+      "Ecological_Interaction": "生态相互作用",
+      "Beneficial_Microbe": "有益微生物",
+      "Infection_Stage": "感染阶段",
+      "Colonization": "定植",
+      "Pathogen_Fitness": "病原体适应度",
+      "Biofilm": "生物膜",
+      "Environmental_Reservoir": "环境储库"
+    },
+    "多组学与遗传物质": {
+      "Resistance_Determinant": "耐药决定因子",
+      "Mobile_Element": "可移动元件",
+      "Resistance_Gene": "耐药基因",
+      "Mechanism": "机制",
+      "Wild_Type": "野生型"
+    },
+    "蛋白质与生化代谢": {
+      "Drug_Target_Or_Receptor": "药物靶点/受体",
+      "AMR_Mechanism": "耐药机制",
+      "Two_Component_Sys": "双组分调控系统",
+      "Metabolite_Signal": "代谢信号",
+      "Metabolic_State": "代谢状态"
+    },
+    "临床表型与个体特征": {
+      "Patient": "患者",
+      "Disease_Stage": "疾病阶段",
+      "Symptom": "症状",
+      "Biomarker": "生物标志物",
+      "Disease": "疾病",
+      "Infection_Status": "感染状态",
+      "Specific_Tissue": "特定组织",
+      "RESISTANCE": "抗性",
+      "Co_Infecting_Pathogen": "共感染病原体"
+    },
+    "诊断排障与干预防控": {
+      "Diagnostic_Test": "检测方法",
+      "AST_Breakpoint": "药敏折点",
+      "Drug_Therapy": "药物治疗",
+      "Clinical_Guideline": "临床指南",
+      "Infection_Control": "感染防控",
+      "Treatment_Outcome_Evaluation": "治疗结局评估",
+      "Vaccine": "疫苗",
+      "Compound": "化合物"
+    },
+    "检测、数据与研究资源": {
+      "Detection_Result": "检测结果",
+      "Contamination_Source": "污染源",
+      "Rare_Pathogen": "罕见病原体",
+      "Emerging_Pathogen": "新发病原体",
+      "Database": "数据库",
+      "Software_Tool": "软件工具",
+      "Researcher": "研究者",
+      "Literature_Source": "文献来源",
+      "Genome_Assembly": "基因组组装",
+      "Sequence_Analysis_Parameter": "序列分析参数"
+    }
+  },
+  "relation_types": {
+    "AMR": [
+      "CONFERS_RESISTANCE_TO",
+      "CONFERS_RESISTANCE_VIA",
+      "INACTIVATES_DRUG",
+      "EXHIBITS_PHENOTYPE_TO",
+      "RESISTANT_TO",
+      "SUSCEPTIBLE_TO",
+      "PREDICTS_PHENOTYPE",
+      "HAS_BREAKPOINT",
+      "GRANTS_CROSS_TOLERANCE",
+      "ALTERS_TARGET"
+    ],
+    "Epidemiology": [
+      "TRANSMITS_TO",
+      "CIRCULATES_BETWEEN",
+      "POSES_SPILLOVER_RISK_TO",
+      "FIRST_REPORTED_IN",
+      "RARELY_DETECTED_IN",
+      "OUTBREAK_ASSOCIATED",
+      "ADAPTS_TO",
+      "EVOLVED_FROM"
+    ],
+    "Pathogenicity": [
+      "CAUSES",
+      "PRESENTS_WITH",
+      "INFECTS",
+      "COLONIZES",
+      "PRODUCES",
+      "SECRETES",
+      "ENABLES_EXPLOITATION_BY",
+      "FAILS_TO_CONTROL"
+    ],
+    "Clinical Research": [
+      "TREATS",
+      "PREVENTS_OR_TREATS",
+      "DIAGNOSES",
+      "DETECTS",
+      "IDENTIFIES",
+      "INFORMS_THERAPY",
+      "RECOMMENDS_ALTERNATIVE_TO",
+      "SETS_CRITERIA",
+      "DEFINES_OUTCOME",
+      "MONITORS_RESPONSE",
+      "ASSESSSES"
+    ],
+    "mNGS/tNGS 检测分析相关关系": [
+      "DETECTED_IN",
+      "NOT_DETECTED",
+      "DETECTED_WITH_LOW_READS",
+      "CONTAMINATES",
+      "BACKGROUND_IN",
+      "CO_DETECTED",
+      "DOMINATES_IN",
+      "REQUIRES_CONFIRMATION",
+      "HAS_DETECTION_LIMIT",
+      "HAS_CLINICAL_SIGNIFICANCE",
+      "HAS_TRANSMISSION_POTENTIAL"
+    ],
+    "通用关系": [
+      "CORRELATES_WITH",
+      "ASSOCIATED_WITH",
+      "CONTAINS",
+      "INTERACTS_WITH",
+      "AFFECTS",
+      "PRODUCES",
+      "USES",
+      "PARTICIPATES_IN"
+    ]
+  },
+  "topics": {
+    "1": "感染临床与流行病学",
+    "2": "病原致病性与毒力",
+    "3": "病原体感染动态与致病机制",
+    "4": "同一样本中多种病原体关系",
+    "5": "人兽共患病原体与跨物种传播",
+    "6": "患者/环境的群落微生态分析",
+    "7": "病原基础与代谢重塑",
+    "8": "治疗靶向与干预闭环"
+  },
+  "structural_entity_types": [
+    "病原微生物",
+    "临床疾病与症状实体",
+    "临床检验指标与宿主因素",
+    "抗菌药物与耐药基因实体",
+    "生物通路与功能代谢物",
+    "解剖部位与样本类型",
+    "基因与功能元件"
+  ],
+  "structural_predicates": [
+    "MENTIONS",
+    "父子级",
+    "统计相关关系（关联与预测）",
+    "差异比较关系（组间鉴别）",
+    "诊断/分类关系（预测效能）",
+    "病原易位与来源关系（生态位迁移）",
+    "功能影响与代谢关系（微观功能改变）",
+    "宿主-微生物互作关系",
+    "位于（基因组位置）"
+  ]
+}

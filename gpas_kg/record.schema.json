@@ -1,0 +1,123 @@
+{
+  "title": "GPAS chunk extraction record",
+  "type": "object",
+  "required": ["article_id", "chunk_id", "chunk_directory_type", "chunk_text", "kg_payload"],
+  "properties": {
+    "article_id": {"$ref": "#/$defs/label"},
+    "chunk_id": {"$ref": "#/$defs/label"},
+    "chunk_text": {"$ref": "#/$defs/label"},
+    "chunk_directory_type": {"enum": ["前言", "实验方法和结果分析", "结论与讨论"]},
+    "prompt_type": {"enum": ["review_kg", "experiment_kg", "conclusion_kg"]},
+    "traditional": {
+      "type": "object",
+      "required": ["entities", "relations"],
+      "properties": {
+        "entities": {"$ref": "#/$defs/entities"},
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["source", "relation_type", "target"],
+            "properties": {
+              "source": {"$ref": "#/$defs/label"},
+              "relation_type": {"$ref": "#/$defs/label"},
+              "target": {"$ref": "#/$defs/label"}
+            }
+          }
+        }
+      }
+    },
+    "kg_payload": {
+      "type": "object",
+      "required": ["layers"],
+      "properties": {
+        "layers": {
+          "type": "object",
+          "oneOf": [
+            {"required": ["knowledge_triple_layer"]},
+            {"required": ["knowledge_entity_layer"]},
+            {"required": ["knowledge_layer"]},
+            {"required": ["entity_layer"]}
+          ],
+          "properties": {
+            "knowledge_triple_layer": {"$ref": "#/$defs/knowledge"},
+            "knowledge_entity_layer": {"$ref": "#/$defs/knowledge"},
+            "knowledge_layer": {"$ref": "#/$defs/knowledge"},
+            "entity_layer": {"$ref": "#/$defs/knowledge"},
+            "timeline_layer": {
+              "type": "object",
+              "properties": {
+                "periods": {"type": "array"},
+                "milestones": {"type": "array"},
+                "temporal_relations": {"type": "array"}
+              }
+            },
+            "claim_layer": {
+              "type": "object",
+              "required": ["claims"],
+              "properties": {
+                "claims": {
+                  "type": "array",
+                  "items": {"type": "object", "required": ["id", "statement", "type"]}
+                }
+              }
+            },
+            "activity_process_layer": {
+              "type": "object",
+              "required": ["activities", "data_flow"],
+              "properties": {
+                "activities": {
+                  "type": "array",
+                  "items": {"type": "object", "required": ["id", "name", "inputs", "outputs"]}
+                },
+                "data_flow": {"type": "array"}
+              }
+            },
+            "star_5d_layer": {
+              "type": "object",
+              "required": ["entities", "relations"],
+              "properties": {
+                "entities": {"$ref": "#/$defs/entities"},
+                "relations": {"type": "array", "items": {"$ref": "#/$defs/triple"}}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "label": {"type": "string", "pattern": "\\S"},
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "type"],
+        "properties": {
+          "id": {"$ref": "#/$defs/label"},
+          "name": {"$ref": "#/$defs/label"},
+          "type": {"$ref": "#/$defs/label"},
+          "properties": {"type": "object"},
+          "attributes": {"type": "object"}
+        }
+      }
+    },
+    "triple": {
+      "type": "object",
+      "required": ["subject_id", "predicate", "object_id"],
+      "properties": {
+        "subject_id": {"$ref": "#/$defs/label"},
+        "predicate": {"$ref": "#/$defs/label"},
+        "object_id": {"$ref": "#/$defs/label"}
+      }
+    },
+    "knowledge": {
+      "type": "object",
+      "required": ["entities", "triples"],
+      "properties": {
+        "entities": {"$ref": "#/$defs/entities"},
+        "triples": {"type": "array", "items": {"$ref": "#/$defs/triple"}}
+      }
+    }
+  }
+}
